@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartes de prix réutilisables</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .pricing {
+      width: 300px;
+      background-color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      padding: 24px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 10px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #15803d;
+      margin: 0 0 16px;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 22px;
+    }
+
+    .features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+    }
+
+    .btn {
+      width: 100%;
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #15803d;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="pricing-container" class="cards-grid"></div>
+
+  <script>
+    function Carte(titre, prix, caracteristiques) {
+      const card = document.createElement("div");
+      card.className = "pricing";
+
+      const titleEl = document.createElement("h2");
+      titleEl.className = "title";
+      titleEl.textContent = titre;
+
+      const priceEl = document.createElement("p");
+      priceEl.className = "price";
+      priceEl.textContent = prix;
+
+      const listEl = document.createElement("ul");
+      listEl.className = "features";
+
+      caracteristiques.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+
+      const buttonEl = document.createElement("button");
+      buttonEl.type = "button";
+      buttonEl.className = "btn";
+      buttonEl.textContent = "Démarrer l'essai";
+
+      const statusEl = document.createElement("p");
+      statusEl.className = "status-msg";
+
+      buttonEl.addEventListener("click", function () {
+        statusEl.textContent = 'Essai activé pour "' + titre + '" (' + prix + ").";
+      });
+
+      card.appendChild(titleEl);
+      card.appendChild(priceEl);
+      card.appendChild(listEl);
+      card.appendChild(buttonEl);
+      card.appendChild(statusEl);
+
+      return card;
+    }
+
+    const container = document.getElementById("pricing-container");
+
+    container.appendChild(
+      Carte("Forfait de base", "9,99 $/mois", [
+        "1 Go de stockage",
+        "Assistance de base",
+        "Toutes les fonctionnalités principales"
+      ])
+    );
+
+    container.appendChild(
+      Carte("Forfait Pro", "24,99 $/mois", [
+        "50 Go de stockage",
+        "Assistance prioritaire",
+        "Statistiques avancées"
+      ])
+    );
+  </script>
+</body>
+</html>
